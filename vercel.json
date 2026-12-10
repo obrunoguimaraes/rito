@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd painel && npm ci",
+  "buildCommand": "cd painel && npm run build && mkdir -p dist/landing && cp -r ../landing/. dist/landing/",
+  "outputDirectory": "painel/dist",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://vps74430.publiccloud.com.br/api/:path*" },
+    { "source": "/landing", "destination": "/landing/index.html" },
+    { "source": "/((?!landing/|assets/).*)", "destination": "/index.html" }
+  ]
+}
