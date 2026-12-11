@@ -17,6 +17,6 @@ window.RITO_LANDING = {
   horarioLinha2: '9h às 18h',
   // Endereço da API do Rito e ID numérico do escritório (conta_id em GET /api/eu).
   // Em produção, inclua o domínio desta landing em CORS_ORIGENS no .env da API.
-  apiUrl: 'http://127.0.0.1:3000',
-  contaId: null,
+  apiUrl: location.origin, // mesmo endereço do site: a Vercel repassa /api para a API
+  contaId: 1, // Guimarães Silva Advogados
 };

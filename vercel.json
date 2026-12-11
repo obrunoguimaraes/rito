@@ -4,9 +4,12 @@
   "installCommand": "cd painel && npm ci",
   "buildCommand": "cd painel && npm run build && mkdir -p dist/landing && cp -r ../landing/. dist/landing/",
   "outputDirectory": "painel/dist",
-  "rewrites": [
-    { "source": "/api/:path*", "destination": "https://vps74430.publiccloud.com.br/api/:path*" },
-    { "source": "/landing", "destination": "/landing/index.html" },
-    { "source": "/((?!landing/|assets/).*)", "destination": "/index.html" }
+  "routes": [
+    { "src": "/api/(.*)", "dest": "https://vps74430.publiccloud.com.br/api/$1" },
+    { "src": "/", "has": [{ "type": "host", "value": "(www\\.)?guimaraesesilvaadv\\.com\\.br" }], "dest": "/landing/index.html" },
+    { "src": "/(.*)", "has": [{ "type": "host", "value": "(www\\.)?guimaraesesilvaadv\\.com\\.br" }], "dest": "/landing/$1" },
+    { "handle": "filesystem" },
+    { "src": "/landing", "dest": "/landing/index.html" },
+    { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
